@@ -1,0 +1,45 @@
+{
+  "type": "module",
+  "name": "chatbot-kp",
+  "version": "1.0.0",
+  "main": "chat.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@xenova/transformers": "^2.17.2",
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.2.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "fetch": "^1.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mammoth": "^1.9.1",
+    "multer": "^2.0.1",
+    "node-fetch": "^2.7.0",
+    "openai": "^5.7.0",
+    "ors": "^1.0.0",
+    "pdf-parse": "^1.1.1",
+    "pinecone-client": "^2.0.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7",
+    "xlsx": "^0.18.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xadriannn/CHATBOT-AI.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xadriannn/CHATBOT-AI/issues"
+  },
+  "homepage": "https://github.com/xadriannn/CHATBOT-AI#readme",
+  "description": "1. Pada File users.db berisikan id,username,dan password (dan masih belum berjalan)\r 2. Pada site register.html diharapkan setiap user yang create akun akan masuk dan tersimpan kedalam dashboard admin pada kolom users\r 3. Pada site register.html diharapkan setiap user yang telah create akun bisa langsung masuk ke dalam file index.html\r 4. Pada site verify.html dipakai dan dapat dihapus jika tidak ingin menggunakan gmail verification\r 5. Pada File apala.txt berisikan code  authvo2 yang terhubung dengan google\r 6. Pada file db.js berperan jika verifiy.html berjalan (saat ini tidak dibutuhkan)"
+}

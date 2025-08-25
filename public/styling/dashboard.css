@@ -1,0 +1,564 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f8f9fa;
+  color: #333;
+}
+
+.sidebar {
+  position: fixed;
+  height: 100vh;
+  width: 250px;
+  background: linear-gradient(135deg,
+      #1e3a8a,
+      #2c3e50);
+  /* Gradient lebih halus */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1rem;
+}
+
+.sidebar h2 {
+  text-align: center;
+  /* Teks di tengah */
+  font-weight: 700;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+}
+
+.nav-link {
+  padding: 12px 1rem;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  transform: translateX(5px);
+}
+
+.nav-link i {
+  width: 20px;
+  text-align: center;
+}
+
+main {
+  margin-left: 250px;
+  padding: 2rem 3rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+header h1 {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #1e293b;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgb(30 58 138 / 0.1);
+  padding: 1.8rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card i {
+  margin-right: 8px;
+  font-size: 1.1rem;
+  vertical-align: middle;
+}
+
+.stat-card.gradient-blue {
+  background: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
+  color: #fff;
+}
+
+.stat-card.gradient-green {
+  background: linear-gradient(135deg, #16a34a 0%, #4ade80 100%);
+  color: #fff;
+}
+
+.stat-card.gradient-yellow {
+  background: linear-gradient(135deg, #f59e0b 0%, #fcd34d 100%);
+  color: #fff;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 32px rgb(30 58 138 / 0.18);
+}
+
+.stat-card .stat-title {
+  font-weight: 600;
+  color: inherit;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  opacity: 0.9;
+}
+
+.stat-card .stat-value {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: inherit;
+  margin-top: 0.3rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.chart-container {
+  background: #fff;
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 4px 24px rgb(30 58 138 / 0.08);
+  margin-bottom: 2rem;
+}
+
+.chart-title {
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #1e293b;
+}
+
+.upload-info {
+  font-size: 0.85rem;
+  color: #64748b;
+  text-align: left;    /* Rata kiri agar sejajar */
+  margin-top: 0.5rem;  /* Jarak normal dari input di atasnya */
+}
+
+footer {
+  text-align: center;
+  margin-top: 4rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.hidden-section {
+  display: none;
+}
+
+/* GAYA TABEL UMUM */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+}
+
+/* Aturan umum untuk semua sel */
+th,
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+  font-size: 0.95rem;
+}
+
+/* 1. Header tabel dibuat rata tengah */
+table.dataTable thead th,
+table thead th {
+  text-align: center;
+  vertical-align: middle; /* Bonus: memastikan rata tengah vertikal juga */
+}
+
+/* 2. Isi data tabel (default) dibuat rata kiri agar mudah dibaca */
+tbody td {
+  text-align: left;
+}
+
+/* 3. KHUSUS untuk sel aksi, kita buat rata tengah */
+/* Ini akan menengahkan tombol 'Hapus' tunggal di tabel Admin/User */
+tbody td.action-cell {
+  text-align: center;
+}
+
+tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* === GAYA TOMBOL UMUM === */
+.primary-btn {
+  background-color: #2563eb;
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.primary-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.danger-btn {
+  background-color: #dc2626;
+  color: #fff;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.danger-btn:hover {
+  background-color: #b91c1c;
+}
+
+.cancel-btn {
+  background-color: #e2e8f0;
+  color: #1e293b;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.cancel-btn:hover {
+  background-color: #cbd5e1;
+}
+
+.admin-action {
+  margin-bottom: 1.5rem;
+}
+
+/* === GAYA MODAL === */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(30, 41, 59, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  padding: 20px;
+  /* Jarak aman di layar kecil */
+}
+
+.modal:not(.hidden) {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  width: 100%;
+  /* PERBAIKAN: Lebar maksimal diperbesar */
+  max-width: 700px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+
+.modal:not(.hidden) .modal-content {
+  transform: scale(1);
+}
+
+.modal-content h3 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.modal-content .input-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.modal-content .input-group i {
+  position: absolute;
+  /* PERBAIKAN: Posisikan ikon agar sejajar dengan baris pertama textarea */
+  top: 15px;
+  left: 15px;
+  transform: translateY(0);
+  /* Hapus transform Y */
+  color: #6c757d;
+}
+
+/* Aturan ini sekarang berlaku untuk input DAN textarea */
+.modal-content .input-group input,
+.modal-content .input-group textarea {
+  width: 100%;
+  padding: 15px 15px 15px 45px;
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* BARU: Gaya spesifik untuk textarea */
+.modal-content .input-group textarea {
+  min-height: 150px;
+  /* Atur tinggi minimal yang lebih besar */
+  resize: none;
+  /* KUNCI: Mencegah user mengubah ukurannya */
+}
+
+.modal-content .input-group input:focus,
+.modal-content .input-group textarea:focus {
+  border-color: #4361ee;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 1rem;
+}
+
+.modal-actions .primary-btn,
+.modal-actions .cancel-btn {
+  padding: 12px 24px;
+}
+
+/* === LAINNYA === */
+.admin-info {
+  font-weight: 600;
+  color: #1e40af;
+  background: #eef2ff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    padding: 1rem;
+    justify-content: center;
+    overflow-x: auto;
+  }
+
+  .sidebar h2 {
+    display: none;
+  }
+
+  .nav-link {
+    margin: 0 0.5rem;
+    padding: 0.5rem 0.8rem;
+    flex-shrink: 0;
+  }
+
+  main {
+    margin-left: 0;
+    padding: 1.5rem 1rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+.upload-container {
+  margin-top: 2rem;
+  padding: 2rem 2.5rem;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgb(30 58 138 / 0.08);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.upload-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.upload-container label {
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+}
+
+.upload-container input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 0.95rem;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.upload-container input[type="file"]:hover {
+  border-color: #2563eb;
+  background-color: #eef2ff;
+}
+
+.upload-container .primary-btn {
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  align-items: center;
+  justify-content: center;
+}
+
+#upload-status {
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* === GAYA KHUSUS UNTUK TOMBOL DI PENGELOLA FILE === */
+
+/* 1. Mengatur posisi GRUP tombol agar di tengah sel tabel */
+#file-manager-body td.action-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 2. Mengatur tata letak DI DALAM grup tombol (berdampingan + jarak) */
+.file-action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* 3. Mengatur tampilan SETIAP tombol (lebar sama + isi di tengah) */
+.file-action-buttons .primary-btn,
+.file-action-buttons .danger-btn {
+  width: 120px;
+  /* Atur lebar yang sama */
+  display: flex;
+  align-items: center;
+  /* Rata tengah vertikal untuk ikon & teks */
+  justify-content: center;
+  /* Rata tengah horizontal untuk ikon & teks */
+}
+
+/* 1. Membuat tombol "Tambah FAQ" dan "Hapus" sejajar */
+#faq-manager-section .admin-action {
+  display: flex;
+  gap: 12px; /* Memberi jarak antar tombol */
+  align-items: center;
+}
+
+/* 2. Mengatur lebar kolom-kolom di tabel FAQ */
+#faq-manager-section table th:nth-child(1), /* Checkbox */
+#faq-manager-section table td:nth-child(1) {
+  width: 5%;
+  text-align: center;
+}
+
+#faq-manager-section table th:nth-child(2), /* Judul */
+#faq-manager-section table td:nth-child(2) {
+  width: 30%; /* Batasi lebar kolom judul */
+}
+
+#faq-manager-section table th:nth-child(3), /* Konten */
+#faq-manager-section table td:nth-child(3) {
+  width: 40%; /* Beri ruang lebih untuk preview konten */
+}
+
+#faq-manager-section table th:nth-child(4), /* Aksi */
+#faq-manager-section table td:nth-child(4) {
+  width: 25%;
+  text-align: center;
+}
+
+/* 3. Membuat teks yang terlalu panjang menjadi "..." */
+#faq-manager-section table td {
+  white-space: nowrap;      /* Mencegah teks turun baris */
+  overflow: hidden;         /* Sembunyikan teks yang meluber */
+  text-overflow: ellipsis;  /* Tampilkan "..." */
+  max-width: 0;             /* Trik agar text-overflow bekerja dengan baik di tabel */
+}
